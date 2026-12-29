@@ -1,0 +1,553 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inconsolata/index.css';
+@source "../index.html";
+:root {
+  --green: #39ff14;
+  --pale: #b2ffa0;
+  --soft: #88ff77;
+  --line: #247a24;
+  color: var(--green);
+  background: black;
+  font:
+    clamp(16px, 1.74vw, 29px)/1.45 Consolas, 'Inconsolata Variable', 'Courier New',
+    monospace;
+  scroll-behavior: smooth;
+}
+#root {
+  max-width: 1720px;
+  margin: auto;
+  padding: 0 2.15%;
+}
+body:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #0001 3px 4px);
+  z-index: 5;
+}
+::selection {
+  color: black;
+  background: var(--soft);
+}
+button,
+summary {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px dashed var(--pale);
+  outline-offset: 3px;
+}
+header,
+.hero {
+  border-bottom: 2px solid var(--green);
+}
+header {
+  padding: 0 0.5em;
+  height: max(54px, 4.05vw);
+  font-weight: 600;
+}
+header img {
+  width: 1.7em;
+  margin-right: 0.85em;
+}
+header span {
+  font-size: 0.76em;
+  font-weight: 400;
+}
+.dot {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.56em;
+  background: #00ff41;
+  margin-right: 0.8em;
+  border-radius: 50%;
+  animation: pulse 2s infinite alternate;
+}
+header button {
+  width: 2.2em;
+  min-height: 44px;
+  margin-left: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+header button:before {
+  content: '';
+  border-left: 1px solid;
+  height: 1em;
+  margin-right: 1em;
+}
+header svg {
+  width: 1.25em;
+  flex: none;
+}
+.hero {
+  grid-template-columns: 54% 46%;
+  padding: 1.6% 0 1% 2.25%;
+}
+.hero > div {
+  container-type: inline-size;
+  padding-bottom: 5%;
+  min-width: 0;
+  color: var(--pale);
+  font-size: clamp(15px, 1.79vw, 31px);
+}
+h2 {
+  color: var(--green);
+}
+.hero h2:first-child {
+  font-weight: 600;
+  font-size: 1.15em;
+}
+h1 {
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.1;
+  margin: 0.16em 0 0.12em;
+  text-shadow: 0 0 9px #39ff142b;
+  -webkit-text-stroke: 0.023em;
+  animation: glitch 13s steps(1) infinite;
+}
+.job {
+  color: var(--soft);
+  font-size: 5.45cqi;
+  letter-spacing: 0.012em;
+}
+.intro {
+  font-size: 3.64cqi;
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 0.15em 0 1.38em;
+  animation: type 1.25s steps(39);
+}
+body:has(dialog) .intro {
+  animation-play-state: paused;
+}
+nav {
+  width: 97%;
+  margin-top: 0.66em;
+  font-size: 3.55cqi;
+}
+nav a {
+  display: grid;
+  place-items: center;
+  padding: 0.3em 0.83em;
+  border: 2px solid var(--green);
+  color: var(--green);
+  min-height: 44px;
+  transition:
+    background 0.13s steps(3),
+    color 0.13s steps(3);
+}
+nav a:hover,
+nav a:focus-visible,
+.panel a:hover,
+.panel button:hover {
+  background: var(--green);
+  color: black;
+  box-shadow: 0 0 12px #39ff1438;
+}
+.art,
+.sprite,
+.sprite span,
+.art i,
+.art b {
+  display: block;
+  position: relative;
+}
+.art {
+  width: 100%;
+  aspect-ratio: 6/5;
+}
+.sprite,
+.sprite span,
+.art i,
+.art b {
+  position: absolute;
+  inset: 0;
+}
+.art i {
+  width: 0.55%;
+  max-width: 2%;
+  aspect-ratio: 1;
+  background: currentColor;
+  animation: pulse 2.4s infinite alternate steps(4);
+}
+.art i:nth-child(5n) {
+  width: 3.8%;
+  clip-path: polygon(
+    45% 0,
+    55% 0,
+    62% 37%,
+    100% 46%,
+    100% 54%,
+    62% 62%,
+    55% 100%,
+    45% 100%,
+    38% 62%,
+    0 54%,
+    0 46%,
+    38% 37%
+  );
+}
+.sprite {
+  --tail:
+    79% 35%, 92% 35%, 92% 63%, 78% 63%, 78% 61%, 75% 60%, 73% 58%, 73% 55%,
+    75% 53%, 80% 52%, 82% 51%, 82% 46%, 79% 43%;
+  --ear: 30% 6%, 42% 6%, 42% 18%, 30% 18%;
+}
+.base,
+.ear,
+.tail {
+  background: url('./cat.png') center/contain no-repeat;
+}
+.base {
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    var(--tail),
+    79% 35%,
+    0 0,
+    var(--ear),
+    30% 6%,
+    0 0
+  );
+}
+.tail {
+  clip-path: polygon(var(--tail));
+  transform-origin: 80% 37%;
+  animation: sway 3.3s steps(5) infinite alternate;
+}
+.ear {
+  clip-path: polygon(var(--ear));
+  transform-origin: 38% 18%;
+  animation: twitch 8s infinite steps(2);
+}
+.sprite .eyes {
+  inset: 24.8% 47.7% 67.8% 34%;
+  background: black;
+  animation: blink 5s steps(1) infinite;
+}
+.sprite .screen {
+  inset: 46.7% 45% 29% 27%;
+  background: repeating-linear-gradient(#39ff1426 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 1em #39ff141c;
+}
+.sprite .cursor {
+  inset: 58% 58% 39% 36%;
+  background: black;
+  animation: flash 1s steps(1) infinite;
+}
+.jump {
+  animation: jump 0.48s steps(5);
+}
+.art b {
+  left: 72%;
+  top: 10%;
+  right: auto;
+  bottom: auto;
+  animation: message 1.25s forwards;
+}
+.panel,
+.terminal,
+footer {
+  padding: 1.35em 2%;
+  overflow-wrap: anywhere;
+}
+.panel {
+  color: var(--pale);
+  border-top: 1px solid var(--line);
+  line-height: 1.8;
+}
+.panel h2 {
+  margin-bottom: 0.5em;
+}
+#projects {
+  padding-top: 0.36em;
+  border: 0;
+  padding-bottom: 0.6em;
+}
+#projects h2 {
+  margin-bottom: 0.31em;
+}
+small {
+  color: var(--soft);
+  font-size: 0.68em;
+}
+details {
+  margin: 0 0.36em;
+  border-bottom: 1px solid var(--green);
+}
+summary {
+  display: grid;
+  grid-template-columns: 6% 46% auto 1em;
+  align-items: center;
+  padding: 0.24em 0.6em;
+  color: var(--green);
+  list-style: none;
+  min-height: 48px;
+  line-height: 1.7;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover,
+details[open] {
+  background: #030803;
+}
+summary svg {
+  width: 1.38em;
+}
+summary span {
+  color: var(--pale);
+  font-size: 0.92em;
+}
+summary b {
+  font-size: 1.45em;
+  line-height: 1;
+}
+details[open] b {
+  transform: rotate(90deg);
+}
+.description {
+  padding: 0.65em 7%;
+  font-size: 0.86em;
+}
+.panel a,
+.panel button {
+  color: var(--green);
+  text-decoration: underline;
+}
+.terminal {
+  padding: 1em 0.52em 1.55em;
+  cursor: text;
+  font-weight: 600;
+}
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal pre {
+  max-height: 45vh;
+  overflow: auto;
+  font-weight: 400;
+  color: var(--pale);
+  font-size: 0.86em;
+  scrollbar-color: var(--line) black;
+}
+input {
+  width: 100%;
+  height: max(44px, 1.6em);
+  outline: none !important;
+  caret-color: #00ff41;
+}
+input:focus-visible {
+  box-shadow: 0 1px var(--line);
+}
+input:placeholder-shown {
+  caret-color: transparent;
+}
+.hint {
+  color: var(--soft);
+  font-size: 0.82em;
+  font-weight: 400;
+  font-style: italic;
+}
+.hint i {
+  width: 0.9em;
+  height: 1.55em;
+  background: var(--green);
+  margin-right: 1.25em;
+  animation: flash 1.15s steps(1) infinite;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 0.75em;
+  color: var(--soft);
+}
+dialog {
+  margin: auto;
+  background: black;
+  color: var(--green);
+  padding: 1em;
+}
+dialog::backdrop {
+  background: black;
+}
+dialog p {
+  animation: appear 0.01s backwards;
+}
+dialog small {
+  display: block;
+  margin-top: 1em;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes type {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+@keyframes glitch {
+  48%,
+  48.5% {
+    text-shadow:
+      3px 0 #00ff41,
+      -3px 0 #247a24;
+  }
+  48.25%,
+  49% {
+    text-shadow: none;
+  }
+}
+@keyframes flash {
+  65% {
+    opacity: 0.24;
+  }
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+  96%,
+  98% {
+    opacity: 1;
+  }
+}
+@keyframes sway {
+  to {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes twitch {
+  75%,
+  81% {
+    transform: none;
+  }
+  78% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes jump {
+  40% {
+    transform: translateY(-4%);
+  }
+}
+@keyframes message {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  #root {
+    padding: 0 4%;
+  }
+  header {
+    font-size: clamp(12px, 3.65vw, 19px);
+    padding: 0;
+  }
+  header img {
+    margin-right: 0.5em;
+  }
+  header button {
+    margin-left: 0;
+    width: 44px;
+  }
+  header button:before {
+    margin-right: 0.6em;
+  }
+  .hero {
+    grid-template-columns: 100%;
+    padding: 7% 0 3%;
+  }
+  .hero > div {
+    padding-bottom: 0;
+    font-size: 4.1vw;
+  }
+  .job {
+    font-size: 6cqi;
+  }
+  .intro {
+    font-size: 4.12cqi;
+  }
+  body:has(dialog) .intro {
+    animation-play-state: paused;
+  }
+  nav {
+    width: 100%;
+    font-size: 3.95cqi;
+  }
+  nav a {
+    padding: 0.3em 0.48em;
+    border-width: 1px;
+  }
+  .art {
+    width: 84%;
+    max-width: 410px;
+    justify-self: center;
+    margin-top: 4%;
+  }
+  .panel,
+  .terminal,
+  #projects {
+    padding: 1.1em 0;
+  }
+  details {
+    margin: 0;
+  }
+  summary {
+    grid-template-columns: 11% auto 1.5em;
+    padding: 0.55em 0.3em;
+  }
+  summary span {
+    grid-column: 2;
+    font-size: 0.8em;
+  }
+  summary b {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .terminal form {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .terminal form div {
+    flex-basis: 100%;
+  }
+  footer {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .eyes,
+  .cursor {
+    visibility: hidden;
+  }
+}
