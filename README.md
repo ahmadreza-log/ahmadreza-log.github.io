@@ -14,7 +14,7 @@ Use `npm run preview` to test the build locally.
 
 ## Personalize
 
-Edit `src/data/portfolio.ts`. Set projects and resume to public URLs. The terminal reads the biography, work history, services, skills and contacts from the same file. Use sound to toggle keyboard audio.
+Edit files under `src/data/`. Use `portfolio.ts` for identity, age and availability, `work.ts` for counters, clients, timeline and links, `services.ts` for the hero and terminal descriptions, `skills.ts` for percentages and `contact.ts` for contact details. Age and counters are snapshots of the Vercel profile.
 
 Replace `src/cat.png` with a transparent 6:5 PNG. For different poses, align
 the tail and ear polygons and eyes, cursor and screen insets in `src/style.css`.

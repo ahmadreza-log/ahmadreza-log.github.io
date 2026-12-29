@@ -16,6 +16,9 @@
   scroll-behavior: smooth;
 }
 #root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   margin: auto;
   padding: 0 2.15%;
 }
@@ -78,7 +81,7 @@ header span {
 h2 {
   color: var(--green);
 }
-.hero h2:first-child {
+.hero h2:first-of-type {
   font-weight: 600;
   font-size: 1em;
 }
@@ -216,7 +219,7 @@ footer {
   overflow-wrap: anywhere;
 }
 
-.intro + h2 {
+.services + h2 {
   margin-top: 1em;
 }
 .guide {
@@ -228,7 +231,6 @@ footer {
   font-size: 15px;
   margin: 0.6em 0;
   padding-bottom: 1em;
-  border-bottom: 1px solid var(--line);
 }
 .guide div {
   display: flex;
@@ -248,27 +250,21 @@ footer {
   cursor: text;
   font-weight: 600;
 }
-pre {
+[role='log'] {
   font: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.terminal pre {
-  max-height: 45vh;
-  overflow: auto;
+.terminal [role='log'] {
   font-weight: 400;
   color: var(--pale);
   font-size: 1rem;
-  scrollbar-color: var(--line) black;
 }
 input {
   width: 100%;
   height: max(44px, 1.6em);
   outline: none !important;
   caret-color: #00ff41;
-}
-input:focus-visible {
-  box-shadow: 0 1px var(--line);
 }
 input:placeholder-shown {
   caret-color: transparent;
@@ -287,6 +283,11 @@ input:placeholder-shown {
   animation: flash 1.15s steps(1) infinite;
 }
 footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  background: black;
+  z-index: 1;
   border-top: 1px solid var(--line);
   font-size: 0.75em;
   color: var(--soft);
@@ -476,5 +477,136 @@ dialog small {
   .eyes,
   .cursor {
     visibility: hidden;
+  }
+}
+.command {
+  color: var(--green);
+  margin-top: 1em;
+}
+.services,
+.skill-list {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 1.2em 0;
+  max-width: 980px;
+}
+.ascii {
+  position: relative;
+  border: 1px dashed var(--line);
+  padding: 0.9em 1.3ch 0.65em;
+  min-width: 0;
+  background: #030803;
+}
+
+.ascii::before,
+.ascii::after,
+.ascii h3::before,
+.ascii h3::after {
+  content: '+';
+  position: absolute;
+  line-height: 1;
+  background: black;
+  color: var(--green);
+  font-weight: 400;
+}
+.ascii::before,
+.ascii::after {
+  left: -0.5ch;
+}
+.ascii h3::before,
+.ascii h3::after {
+  right: -0.5ch;
+}
+.ascii::before,
+.ascii h3::before {
+  top: -0.55em;
+}
+.ascii::after,
+.ascii h3::after {
+  bottom: -0.45em;
+}
+.ascii h3 {
+  color: var(--green);
+  font-weight: bold;
+  margin: -1.6em 0 0.45em;
+  line-height: 1.35;
+  width: fit-content;
+  background: #030803;
+  padding-inline: 0.6ch;
+}
+.ascii h3 span {
+  color: var(--soft);
+}
+.clock h3 {
+  margin-inline: auto;
+}
+.clock {
+  float: right;
+  text-align: center;
+  width: 108px;
+  font-size: 14px;
+  margin: 12px 1em 14px 0;
+}
+.clock svg {
+  width: 64px;
+  margin: 0 auto 3px;
+  color: var(--green);
+}
+.skill-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.skill {
+  display: grid;
+  grid-template-columns: 14px 10ch 1fr 4ch;
+  align-items: center;
+  gap: 1ch;
+  line-height: 1.65;
+}
+.skill svg {
+  color: var(--soft);
+}
+.meter {
+  height: 0.75em;
+  background: var(--line);
+  mask: repeating-linear-gradient(
+    90deg,
+    black 0 calc(5% - 1px),
+    transparent calc(5% - 1px) 5%
+  );
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+@container (max-width:520px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width:470px) {
+  .clock {
+    width: 80px;
+    margin-right: 0;
+    padding-inline: 4px;
+  }
+  .clock svg {
+    width: 48px;
+  }
+  .hero h1 {
+    font-size: 9cqi !important;
+  }
+  .job {
+    font-size: 14px;
+    max-width: 24ch;
+  }
+}
+@media (max-width: 540px) {
+  .services {
+    grid-template-columns: 1fr;
   }
 }

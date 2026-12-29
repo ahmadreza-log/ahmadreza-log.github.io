@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { Boot, Matrix, PixelCat, reduced, useSound } from './Effects'
 import { Guide, Terminal } from './Terminal'
 import { profile, domain, prompt } from './data/portfolio'
+import { PixelClock } from './PixelClock'
+import { Services } from './Panels'
 import './style.css'
 
 function Header() {
@@ -48,7 +50,6 @@ function Footer() {
 }
 
 function App() {
-  const [showHelp, setShowHelp] = useState(true)
   const audio = useSound()
   useEffect(() => {
     const original = document.title
@@ -87,6 +88,7 @@ function App() {
       <main>
         <section className="hero grid items-center">
           <div>
+            <PixelClock />
             <h2>$ whoami</h2>
             <h1
               style={{ fontSize: 'min(3rem, ' + 162 / domain.length + 'cqi)' }}
@@ -95,13 +97,12 @@ function App() {
             </h1>
             <p className="job">{profile.title}</p>
             <p className="intro">{profile.intro}</p>
-            {showHelp && <Guide />}
+            <Services />
+            <Guide />
           </div>
           <PixelCat reaction={reaction} meow={meow} />
         </section>
         <Terminal
-          showHelp={showHelp}
-          show={setShowHelp}
           meow={meow}
           rain={rain}
           beep={audio.beep}
