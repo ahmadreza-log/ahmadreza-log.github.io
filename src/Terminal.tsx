@@ -1,23 +1,19 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
-import {
-  profile,
-  projects,
-  contacts,
-  skills,
-  domain,
-  prompt,
-} from './data/portfolio'
+import { profile, contacts, skills, domain, prompt } from './data/portfolio'
 
 const help = {
   help: 'List commands',
   whoami: 'Introduction',
   about: 'Biography',
   skills: 'Toolkit',
+  services: 'What I do',
+  experience: 'Work history',
+  sound: 'Toggle audio',
   projects: 'Project directory',
   contact: 'Contact details',
   socials: 'Profiles',
   github: 'Open GitHub',
-  resume: 'Download résumé',
+  resume: 'Open résumé',
   clear: 'Clear screen',
   history: 'Command history',
   date: 'Local time',
@@ -49,6 +45,7 @@ function response(
   history: string[],
   meow: () => void,
   rain: () => string,
+  sound: () => string,
 ) {
   switch (command) {
     case 'help':
@@ -56,23 +53,19 @@ function response(
         .map(([k, v]) => k.padEnd(10) + v)
         .join('\n')
     case 'whoami':
-      return profile.name + ' • ' + profile.title + '\n' + profile.intro
+      return profile.fullName + ' • ' + profile.title + '\n' + profile.intro
     case 'about':
-      return profile.bio
+      return profile.fullName + ' — ' + profile.intro + '\n' + profile.bio
+    case 'experience':
+      return profile.experience
+    case 'services':
+      return profile.services
+    case 'sound':
+      return sound()
     case 'skills':
       return skills
     case 'projects':
-      return projects
-        .map(
-          (p) =>
-            p.name +
-            (p.sample ? ' (sample)' : '') +
-            ' — ' +
-            p.stack +
-            '\n' +
-            p.description,
-        )
-        .join('\n')
+      return 'Selected client work\n' + profile.projects
     case 'contact':
     case 'socials':
       return Object.entries(command === 'contact' ? contacts : profile.socials)
@@ -84,11 +77,8 @@ function response(
       return profile.socials.GitHub
     case 'resume': {
       if (!profile.resume) return 'Résumé not published yet.'
-      const a = document.createElement('a')
-      a.href = profile.resume
-      a.download = ''
-      a.click()
-      return 'Downloading résumé…'
+      window.open(profile.resume, '_blank', 'noopener,noreferrer')
+      return profile.resume
     }
     case 'history':
       return history.map((line, i) => i + 1 + '  ' + line).join('\n')
@@ -143,14 +133,17 @@ export function Terminal({
   meow,
   rain,
   beep,
+  sound,
 }: {
   meow: () => void
   rain: () => string
+  sound: () => string
   beep: () => void
 }) {
   const [value, set] = useState('')
   const [history, save] = useState(readHistory)
   const [index, move] = useState(history.length)
+  const [showHelp, show] = useState(true)
   const [output, write] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const draft = useRef('')
@@ -168,6 +161,7 @@ export function Terminal({
     set('')
     move(next.length)
     draft.current = ''
+    show(command === 'reboot')
     if (command === 'clear') write('')
     else if (command === 'reboot')
       write('[ OK ] Terminal restarted. Welcome, visitor.\n')
@@ -179,7 +173,7 @@ export function Terminal({
           '$ ' +
           raw +
           '\n' +
-          response(command, next, meow, rain) +
+          response(command, next, meow, rain, sound) +
           '\n\n'
         ).slice(-30000),
       )
@@ -190,8 +184,10 @@ export function Terminal({
   function keys(e: KeyboardEvent<HTMLInputElement>) {
     if (e.nativeEvent.isComposing) return
     if (!e.ctrlKey && e.key.length === 1) beep()
-    if (e.ctrlKey && e.key.toLowerCase() === 'l') write('')
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+      show(false)
+      write('')
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       if (index === history.length) draft.current = value
       const i = Math.min(
         history.length,
@@ -215,13 +211,38 @@ export function Terminal({
         if (!window.getSelection()?.toString()) input.current?.focus()
       }}
     >
+      {showHelp && (
+        <>
+          <h2>$ help</h2>
+          <dl className="guide">
+            {Object.entries(help).map(([key, label]) => (
+              <div key={key}>
+                <dt>{key}</dt>
+                <dd>{label}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
       <pre
         role="log"
         ref={(el) => {
           if (el) el.scrollTop = el.scrollHeight
         }}
       >
-        {output}
+        {output.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+          [
+            profile.projects,
+            profile.resume,
+            ...Object.values(profile.socials),
+          ].includes(part) ? (
+            <a key={i} href={part} target="_blank" rel="noreferrer">
+              {part}
+            </a>
+          ) : (
+            part
+          ),
+        )}
       </pre>
       <form
         onSubmit={(e) => {
@@ -252,7 +273,7 @@ export function Terminal({
           {!value && (
             <span className="hint pointer-events-none absolute inset-0 flex items-center">
               <i />
-              Type 'help' to start
+              {showHelp ? 'Type a command' : "Type 'help' for commands"}
             </span>
           )}
         </div>

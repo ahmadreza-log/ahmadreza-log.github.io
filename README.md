@@ -14,26 +14,7 @@ Use `npm run preview` to test the build locally.
 
 ## Personalize
 
-Edit `src/data/portfolio.ts`. The two projects and skills are examples.
-Set email to an address, social fields to verified HTTPS profile URLs, and resume to
-`./resume.pdf` after placing the PDF in `public/`. Empty values are handled
-without fake links. Clipboard access needs HTTPS or localhost.
-
-Add an object to the projects array, for example
-
-```ts
-{
-  name: 'Project name',
-  stack: 'React / TypeScript',
-  description: 'Describe what visitors can do.',
-  github: 'https://github.com/OWNER/REPO',
-  live: 'https://example.org',
-  preview: './preview.webp',
-}
-```
-
-Use your actual URLs or omit optional fields. Put preview images in public.
-Remove sample entries when ready. Update the HTML metadata in index.html if rebranding.
+Edit `src/data/portfolio.ts`. Set projects and resume to public URLs. The terminal reads the biography, work history, services, skills and contacts from the same file. Use sound to toggle keyboard audio.
 
 Replace `src/cat.png` with a transparent 6:5 PNG. For different poses, align
 the tail and ear polygons and eyes, cursor and screen insets in `src/style.css`.
