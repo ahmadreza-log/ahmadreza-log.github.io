@@ -129,6 +129,33 @@ function response(
           {"\n [___]D\n  ---"}
         </Box>
       );
+    case "fish":
+      meow();
+      return (
+        <Box title="Snack delivery">
+          <span className="snack">{" ><> "}</span>
+          {
+            " /\\_/\\\n      ( ^.^ )\n      >     <\n[OK] One byte consumed. Root access still denied."
+          }
+        </Box>
+      );
+    case "git blame":
+      return "a11ce  Ahmadreza  // TODO: secure keyboard\nca7ca  cat        // fdssssssssssssssssss\nca7ca  cat        // Approved. Merge now.";
+    case "duck":
+      return (
+        <Box title="Rubber duck support">
+          {"  __\n<(o )___\n ( ._> /\n  \`---'\n\n"}
+          {pick([
+            "Tell me what the loop does on its LAST pass.",
+            "What happens if the list is empty?",
+            "Read the error out loud. Yes, the second line too.",
+            "What did you change just before it started working?",
+          ])}
+          {"\n\n[Invoice] One breadcrumb."}
+        </Box>
+      );
+    case "debug":
+      return <BugHunt />;
     case "meow":
       meow();
       return " /\\_/\\\n( " + pick(["^.^", "o.o", "-.-", "O.O"]) + " )\n > ^ <";
@@ -174,6 +201,36 @@ function response(
       return "Unknown command. Type 'help' for a list.";
   }
   return command satisfies never;
+}
+
+function BugHunt() {
+  const [hits, hit] = useState(0);
+  return (
+    <Box title="Production bug">
+      <p>
+        {
+          [
+            "One bug found. Tap it to patch.",
+            "It moved to staging.",
+            "It works on my machine. Try again.",
+            "[OK] Fixed! The bug is now a feature.",
+          ][hits]
+        }
+      </p>
+      {hits < 3 && (
+        <div className="bug-track">
+          <button
+            type="button"
+            aria-label="Catch bug"
+            style={{ marginLeft: ["0%", "65%", "32%"][hits] }}
+            onClick={() => hit((n) => n + 1)}
+          >
+            {"=(:)="}
+          </button>
+        </div>
+      )}
+    </Box>
+  );
 }
 
 function CommandList() {

@@ -279,6 +279,36 @@ body:has(dialog) .intro {
   background: black;
   animation: flash 1s steps(1) infinite;
 }
+.snack {
+  display: inline-block;
+  color: var(--green);
+  animation: snack 1.2s steps(6) forwards;
+}
+@keyframes snack {
+  80% {
+    transform: translate(6ch, 1.5em);
+  }
+  to {
+    transform: translate(6ch, 1.5em);
+    opacity: 0;
+  }
+}
+.bug-track {
+  width: min(28ch, 100%);
+}
+.result .bug-track button {
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: 0;
+}
+.crown {
+  position: absolute;
+  width: 12%;
+  left: 37%;
+  top: 1%;
+  color: var(--green);
+  animation: jump 0.6s steps(4);
+}
 .jump {
   animation: jump 0.48s steps(5);
 }

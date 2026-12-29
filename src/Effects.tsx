@@ -64,6 +64,11 @@ export function PixelCat({
   return (
     <button
       className="art"
+      data-royal-decree={
+        reaction && reaction % 5 === 0
+          ? 'Crown recovered. You are now a member of the royal litter. Salary: 404 fish not found.'
+          : 'Pet me to reclaim the crown. Pats remaining: ' + (5 - (reaction % 5))
+      }
       onClick={meow}
       aria-label="Pet the pixel cat wearing headphones on a vintage computer"
     >
@@ -87,7 +92,20 @@ export function PixelCat({
         <span className="eyes" />
         <span className="screen" />
         <span className="cursor" />
-        {!!reaction && <b>meow!</b>}
+        {!!reaction &&
+          (reaction % 5 === 0 ? (
+            <svg
+              className="crown"
+              viewBox="0 0 11 7"
+              fill="currentColor"
+              aria-hidden
+            >
+              <path d="M0 1h1v1h1v1h1V2h1V1h1V0h1v1h1v1h1v1h1V2h1V1h1v3h-1v3H1V4H0z" />
+              <path fill="black" d="M2 5h7v1H2z" />
+            </svg>
+          ) : (
+            <b>{['purr', 'meow!', 'mrrp', 'sudo?', '...'][reaction % 5]}</b>
+          ))}
       </span>
     </button>
   )
