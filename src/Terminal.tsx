@@ -30,19 +30,22 @@ const help = {
   exit: "Close session",
 };
 const commands = Object.keys(help);
-const key = "shell.history";
-function readHistory(): string[] {
-  try {
-    const data = JSON.parse(localStorage.getItem(key) || "[]");
-    if (Array.isArray(data))
-      return data.filter((x) => typeof x === "string").slice(-100);
-  } catch {
-    /* Storage may be unavailable in private browsing. */
-  }
-  return [];
-}
+import {
+  safeCommand,
+  color,
+  prefs,
+  reset,
+  save,
+  toggleParty,
+  stopParty,
+  motion,
+} from "./preferences";
+import { pick, fortune, sequence, dice } from "./Extras";
+import { Snake } from "./Snake";
 
 function response(command: string, meow: () => void, sound: () => string) {
+  if (command === "color" || command.startsWith("color "))
+    return color(command.slice(6));
   switch (command) {
     case "help":
       return (
@@ -98,16 +101,56 @@ function response(command: string, meow: () => void, sound: () => string) {
     case "exit":
       return "The cat has locked the exit. Try a snack.";
     case "sudo":
-      return "Permission denied. Nice try, visitor.";
+      return "Permission denied.\nThis incident will be reported to Ahmadreza.";
     case "sudo rm -rf /":
-      return "Removing universe… Just kidding. Everything is safe.";
     case "hack":
-      return "Mainframe secured by one very alert cat.";
+      return sequence(command !== "hack");
     case "coffee":
-      return "  ( (\n  ) )\n [___]D\n  ---";
+      return (
+        <Box title="Coffee">
+          <span className="steam">{"  ( (\n  ) )"}</span>
+          {"\n [___]D\n  ---"}
+        </Box>
+      );
     case "meow":
       meow();
-      return "Mrrrp!";
+      return " /\\_/\\\n( " + pick(["^.^", "o.o", "-.-", "O.O"]) + " )\n > ^ <";
+    case "whoareyou":
+      return "I'm Ahmadreza's digital alter ego.\nPowered by caffeine and questionable life decisions.";
+    case "dice":
+      return dice();
+    case "flip":
+      return pick(["Heads", "Tails"]);
+    case "fortune":
+      return fortune();
+    case "party":
+      return toggleParty();
+    case "glitch":
+      if (motion())
+        document.body.animate(
+          [
+            { transform: "none" },
+            { transform: "translateX(2px)" },
+            { transform: "translateX(-2px)" },
+            { transform: "none" },
+          ],
+          { duration: 140, iterations: 3, easing: "steps(3)" },
+        );
+      return "Signal restored.";
+    case "matrix":
+      save({ matrixEnabled: !prefs.matrixEnabled });
+      return prefs.matrixEnabled ? "Matrix on" : "Matrix off";
+    case "crt":
+      save({ crtEnabled: !prefs.crtEnabled });
+      return prefs.crtEnabled ? "CRT on" : "CRT off";
+    case "animations":
+      stopParty();
+      save({ animationsEnabled: !prefs.animationsEnabled });
+      return prefs.animationsEnabled ? "Animations on" : "Animations off";
+    case "clearhistory":
+      return "Command history cleared.";
+    case "resetprefs":
+      return "Reset all portfolio preferences? [y/N]";
     case "42":
       return "The answer to life, the universe, and everything.";
     default:
@@ -146,7 +189,9 @@ export function Terminal({
   beep: () => void;
 }) {
   const [value, set] = useState("");
-  const [history, save] = useState(readHistory);
+  const history = prefs.commandHistory;
+  const [confirming, confirm] = useState(false);
+  const [playing, play] = useState(false);
   const [index, move] = useState(history.length);
   const [output, write] = useState<ReactNode[]>([]);
   const input = useRef<HTMLInputElement>(null);
@@ -155,7 +200,10 @@ export function Terminal({
       top: document.documentElement.scrollHeight,
       behavior: "instant",
     });
-  }, [output, value]);
+  }, [output, value, playing]);
+  useEffect(() => {
+    if (!playing) input.current?.focus({ preventScroll: true });
+  }, [playing]);
   useEffect(() => {
     function focus(event: Event) {
       if (
@@ -193,18 +241,38 @@ export function Terminal({
   const draft = useRef("");
   function execute() {
     const raw = value.trim();
-    if (!raw) return;
+    if (!raw && !confirming) return;
     const command = raw.toLowerCase().replace(/\s+/g, " ");
-    const next = [...history, raw].slice(-100);
-    save(next);
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-    } catch {
-      /* Keep in-memory history. */
-    }
+    const approved = confirming && /^(y|yes)$/.test(command);
+    confirm(!confirming && command === "resetprefs");
+    const next =
+      approved || (command === "clearhistory" && !confirming)
+        ? []
+        : confirming || !safeCommand(raw)
+          ? history
+          : [...history, raw].slice(-100);
+    if (!confirming) save({ commandHistory: next });
     set("");
     move(next.length);
     draft.current = "";
+    if (confirming) {
+      const status = approved
+        ? reset()
+          ? "Preferences reset."
+          : "Reset for this session only."
+        : "Reset cancelled.";
+      write([
+        ...output,
+        <Box key={Date.now()} title="Preferences">
+          {status}
+        </Box>,
+      ]);
+      return;
+    }
+    if (command === "snake") {
+      play(true);
+      return;
+    }
     if (command === "clear") write([]);
     else if (command === "reboot")
       write([
@@ -255,41 +323,45 @@ export function Terminal({
   return (
     <section className="terminal" aria-label="Interactive terminal">
       <div role="log">{output}</div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          execute();
-        }}
-        className="flex items-center gap-[1ch]"
-      >
-        <label htmlFor="cmd">{prompt}$</label>
-        <div className="relative grow min-w-0">
-          <input
-            autoFocus
-            id="cmd"
-            placeholder=" "
-            ref={input}
-            aria-label="Terminal command"
-            autoComplete="off"
-            spellCheck={false}
-            autoCapitalize="off"
-            enterKeyHint="go"
-            maxLength={256}
-            value={value}
-            onChange={(e) => {
-              set(e.target.value);
-              move(history.length);
-            }}
-            onKeyDown={keys}
-          />
-          {!value && (
-            <span className="hint pointer-events-none absolute inset-0 flex items-center">
-              <i />
-              Type a command
-            </span>
-          )}
-        </div>
-      </form>
+      {playing ? (
+        <Snake exit={() => play(false)} />
+      ) : (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            execute();
+          }}
+          className="flex items-center gap-[1ch]"
+        >
+          <label htmlFor="cmd">{prompt}$</label>
+          <div className="relative grow min-w-0">
+            <input
+              autoFocus
+              id="cmd"
+              placeholder=" "
+              ref={input}
+              aria-label="Terminal command"
+              autoComplete="off"
+              spellCheck={false}
+              autoCapitalize="off"
+              enterKeyHint="go"
+              maxLength={256}
+              value={value}
+              onChange={(e) => {
+                set(e.target.value);
+                move(history.length);
+              }}
+              onKeyDown={keys}
+            />
+            {!value && (
+              <span className="hint pointer-events-none absolute inset-0 flex items-center">
+                <i />
+                Type a command
+              </span>
+            )}
+          </div>
+        </form>
+      )}
     </section>
   );
 }

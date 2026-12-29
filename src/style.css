@@ -3,6 +3,10 @@
 @source "../index.html";
 :root {
   --green: #39ff14;
+  --surface: #030803;
+  --accent: #00ff41;
+  --glow: color-mix(in srgb, var(--green) 17%, transparent);
+  scrollbar-color: var(--line) black;
   --pale: #b2ffa0;
   --soft: #88ff77;
   --line: #247a24;
@@ -14,6 +18,78 @@
     'Courier New',
     monospace;
   scroll-behavior: smooth;
+}
+.custom {
+  --pale: color-mix(in srgb, var(--green) 44%, white);
+  --soft: color-mix(in srgb, var(--green) 70%, white);
+  --line: color-mix(in srgb, var(--green) 72%, black);
+  --surface: color-mix(in srgb, var(--green) 3%, black);
+  --accent: var(--green);
+}
+.custom :is(.ear, .tail, .base, header img) {
+  filter: url(#tint);
+}
+.no-crt body:after {
+  display: none;
+}
+.still *,
+.still {
+  animation: none !important;
+  scroll-behavior: auto;
+}
+.still :is(.eyes, .cursor, .art b) {
+  visibility: hidden;
+}
+.rain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.17;
+}
+.step {
+  animation: appear 0.01s backwards;
+}
+.steam,
+.die {
+  display: inline-block;
+}
+.steam {
+  animation: steam 1.2s steps(5) infinite;
+}
+.die {
+  animation: roll 0.48s steps(8);
+}
+@keyframes steam {
+  to {
+    transform: translateY(-0.45em);
+    opacity: 0.2;
+  }
+}
+@keyframes roll {
+  from {
+    transform: rotate(360deg) scale(0.5);
+  }
+}
+.snake {
+  margin: 1.5em auto;
+  width: min(100%, 310px);
+  text-align: center;
+  color: var(--green);
+}
+.snake svg {
+  border: 1px solid;
+  margin: 0.5em auto;
+  width: min(100%, 45svh);
+}
+.snake button {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.snake button:hover {
+  color: black;
+  background: var(--green);
 }
 #root {
   display: flex;
@@ -62,7 +138,7 @@ header span {
   display: inline-block;
   width: 0.56em;
   height: 0.56em;
-  background: #00ff41;
+  background: var(--accent);
   margin-right: 0.8em;
   border-radius: 50%;
   animation: pulse 2s infinite alternate;
@@ -90,7 +166,7 @@ h1 {
   color: var(--green);
   line-height: 1.1;
   margin: 0.16em 0 0.12em;
-  text-shadow: 0 0 9px #39ff142b;
+  text-shadow: 0 0 9px var(--glow);
   -webkit-text-stroke: 0.023em;
   animation: glitch 13s steps(1) infinite;
 }
@@ -195,8 +271,8 @@ body:has(dialog) .intro {
 }
 .sprite .screen {
   inset: 46.7% 45% 29% 27%;
-  background: repeating-linear-gradient(#39ff1426 0 1px, transparent 1px 4px);
-  box-shadow: inset 0 0 1em #39ff141c;
+  background: repeating-linear-gradient(var(--glow) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 1em var(--glow);
 }
 .sprite .cursor {
   inset: 58% 58% 39% 36%;
@@ -219,7 +295,7 @@ footer {
   overflow-wrap: anywhere;
 }
 
-.services + h2 {
+.info + h2 {
   margin-top: 1em;
 }
 .guide {
@@ -264,7 +340,7 @@ input {
   width: 100%;
   height: max(44px, 1.6em);
   outline: none !important;
-  caret-color: #00ff41;
+  caret-color: var(--accent);
 }
 input:placeholder-shown {
   caret-color: transparent;
@@ -330,8 +406,8 @@ dialog small {
   48%,
   48.5% {
     text-shadow:
-      3px 0 #00ff41,
-      -3px 0 #247a24;
+      3px 0 var(--accent),
+      -3px 0 var(--line);
   }
   48.25%,
   49% {
@@ -499,7 +575,7 @@ dialog small {
   border: 1px dashed var(--line);
   padding: 0.9em 1.3ch 0.65em;
   min-width: 0;
-  background: #030803;
+  background: var(--surface);
 }
 
 .ascii::before,
@@ -535,7 +611,7 @@ dialog small {
   margin: -1.6em 0 0.45em;
   line-height: 1.35;
   width: fit-content;
-  background: #030803;
+  background: var(--surface);
   padding-inline: 0.6ch;
 }
 .ascii h3 span {
@@ -544,17 +620,35 @@ dialog small {
 .clock h3 {
   margin-inline: auto;
 }
-.clock {
-  float: right;
-  text-align: center;
-  width: 108px;
+.info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9em;
+  gap: 14px 18px;
+  max-width: 1124px;
+  margin: 1.2em 0;
   font-size: 14px;
-  margin: 12px 1em 14px 0;
+}
+.info .services {
+  margin: 0;
+}
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 .clock svg {
-  width: 64px;
-  margin: 0 auto 3px;
+  width: min(100%, 88px);
+  margin: auto;
   color: var(--green);
+}
+@container (max-width:660px) {
+  .info {
+    grid-template-columns: 1fr;
+  }
+  .clock svg {
+    width: 56px;
+  }
 }
 .skill-list {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -589,14 +683,6 @@ dialog small {
   }
 }
 @container (max-width:470px) {
-  .clock {
-    width: 80px;
-    margin-right: 0;
-    padding-inline: 4px;
-  }
-  .clock svg {
-    width: 48px;
-  }
   .hero h1 {
     font-size: 9cqi !important;
   }
@@ -643,7 +729,7 @@ dialog small {
   height: 0.65em;
   transform: translate(-50%, -50%);
   background: var(--green);
-  box-shadow: 0 0 6px #39ff1466;
+  box-shadow: 0 0 6px var(--glow);
 }
 .timeline strong {
   color: var(--green);

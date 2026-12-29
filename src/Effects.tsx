@@ -1,23 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from './data/portfolio'
 
-export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+import { prefs, save, motion } from './preferences'
 
 export function Boot() {
-  const [show, toggle] = useState(() => {
-    try {
-      return !reduced.matches && !sessionStorage.getItem('booted')
-    } catch {
-      return false
-    }
-  })
+  const [show, toggle] = useState(() => motion() && !prefs.bootCompleted)
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     if (!show) {
       document.getElementById('cmd')?.focus({ preventScroll: true })
       return
     }
-    sessionStorage.setItem('booted', '1')
+    save({ bootCompleted: true })
     dialog.current?.showModal()
     const skip = (event?: KeyboardEvent) => {
       event?.preventDefault()
@@ -73,6 +67,16 @@ export function PixelCat({
       onClick={meow}
       aria-label="Pet the pixel cat wearing headphones on a vintage computer"
     >
+      <svg width="0" height="0" aria-hidden>
+        <filter id="tint" colorInterpolationFilters="sRGB">
+          <feColorMatrix
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 1 0 0 0"
+            result="mask"
+          />
+          <feFlood floodColor="currentColor" />
+          <feComposite in2="mask" operator="in" />
+        </filter>
+      </svg>
       {stars.map((style, i) => (
         <i key={i} style={style} />
       ))}
@@ -90,11 +94,12 @@ export function PixelCat({
 }
 
 export function useSound() {
-  const [enabled, toggle] = useState(false)
+  const enabled = prefs.soundEnabled
   const context = useRef<AudioContext | null>(null)
   function tone() {
-    const audio = context.current
-    if (!audio) return
+    if (!window.AudioContext) return
+    const audio = (context.current ??= new AudioContext())
+    if (audio.state === 'suspended') void audio.resume()
     const wave = audio.createOscillator()
     const gain = audio.createGain()
     wave.type = 'square'
@@ -106,12 +111,8 @@ export function useSound() {
     wave.stop(audio.currentTime + 0.05)
   }
   function switchSound() {
-    if (!enabled) {
-      context.current ??= new AudioContext()
-      void context.current.resume()
-      tone()
-    }
-    toggle(!enabled)
+    if (!enabled) tone()
+    save({ soundEnabled: !enabled })
   }
   return {
     enabled,

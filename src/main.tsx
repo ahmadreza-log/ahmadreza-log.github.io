@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Boot, PixelCat, reduced, useSound } from './Effects'
+import { Boot, PixelCat, useSound } from './Effects'
 import { Guide, Terminal } from './Terminal'
 import { profile, domain, prompt } from './data/portfolio'
 import { PixelClock } from './PixelClock'
 import { Services } from './Panels'
 import './style.css'
+import { usePreferences, motion } from './preferences'
+import { Rain } from './Extras'
 
 function Header() {
   return (
@@ -50,6 +52,7 @@ function Footer() {
 }
 
 function App() {
+  const prefs = usePreferences()
   const audio = useSound()
   useEffect(() => {
     const original = document.title
@@ -57,7 +60,7 @@ function App() {
     const loop = title + ' | '
     let offset = 0
     const id = setInterval(() => {
-      offset = reduced.matches ? 0 : (offset + 1) % loop.length
+      offset = !motion() ? 0 : (offset + 1) % loop.length
       document.title = (loop.slice(offset) + loop.slice(0, offset)).slice(
         0,
         title.length,
@@ -75,12 +78,12 @@ function App() {
   }
   return (
     <>
+      {prefs.matrixEnabled && <Rain key={String(prefs.animationsEnabled)} />}
       <Boot />
       <Header />
       <main>
         <section className="hero grid items-center">
           <div>
-            <PixelClock />
             <h2>$ whoami</h2>
             <h1
               style={{ fontSize: 'min(3rem, ' + 162 / domain.length + 'cqi)' }}
@@ -89,7 +92,10 @@ function App() {
             </h1>
             <p className="job">{profile.title}</p>
             <p className="intro">{profile.intro}</p>
-            <Services />
+            <div className="info">
+              <Services />
+              <PixelClock />
+            </div>
             <Guide />
           </div>
           <PixelCat reaction={reaction} meow={meow} />
