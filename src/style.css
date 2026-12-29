@@ -744,35 +744,6 @@ dialog small {
 .timeline li span::after {
   content: ' ]';
 }
-@media (min-width: 1240px) {
-  .timeline ol {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-  }
-  .timeline li {
-    margin: 0;
-    padding: 0 0.55em 0.5em;
-    text-align: center;
-    align-items: center;
-    justify-content: end;
-    gap: 2em;
-  }
-  .timeline li::before,
-  .timeline li::after {
-    top: auto;
-    bottom: 2.95em;
-    left: 50%;
-  }
-  .timeline li::after {
-    transform: translate(-50%, 50%);
-  }
-  .timeline li:not(:last-child)::before {
-    height: 0;
-    width: 100%;
-    border: 0;
-    border-top: 1px dashed var(--line);
-  }
-}
 .result {
   width: fit-content;
   max-width: min(100%, 78ch);
