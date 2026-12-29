@@ -1,3 +1,4 @@
+import { isSecret } from './secrets'
 import { useSyncExternalStore } from 'react'
 
 const key = 'ahmadreza_portfolio_preferences_v1'
@@ -27,11 +28,13 @@ function read(storage: 'localStorage' | 'sessionStorage', name: string) {
 
 // Persist only recognized commands, never arbitrary pasted input.
 export function safeCommand(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length > 256) return false
+  const name = value.toLowerCase()
+  if (name === 'clearhistory' || name === 'resetprefs') return false
   return (
-    typeof value === 'string' &&
-    value.length <= 256 &&
-    /^(help|whoami|skills|services|experience|xp|sound|projects|contact|socials|resume|clear|neofetch|banner|cat|reboot|exit|color( (reset|random|#?([\da-f]{3}|[\da-f]{6})))?|matrix|hack|coffee|meow|party|glitch|42|sudo( rm -rf \/)?|whoareyou|dice|flip|fortune|snake|crt|animations)$/i.test(
-      value,
+    isSecret(name) ||
+    /^(help|whoami|skills|services|experience|xp|sound|projects|contact|socials|resume|clear|neofetch|banner|cat|reboot|exit|color (reset|random|#?([\da-f]{3}|[\da-f]{6})))$/.test(
+      name,
     )
   )
 }

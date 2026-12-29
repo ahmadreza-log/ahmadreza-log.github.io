@@ -43,10 +43,27 @@ import {
 import { pick, fortune, sequence, dice } from "./Extras";
 import { Snake } from "./Snake";
 
-function response(command: string, meow: () => void, sound: () => string) {
-  if (command === "color" || command.startsWith("color "))
-    return color(command.slice(6));
+import { isSecret } from "./secrets";
+
+function resolveCommand(input: string) {
+  if (input.startsWith("color ")) return "color";
+  if (isSecret(input)) return input;
+  if (Object.hasOwn(help, input)) return input as keyof typeof help;
+  return null;
+}
+
+function response(
+  command: Exclude<
+    ReturnType<typeof resolveCommand>,
+    "snake" | "clear" | "reboot"
+  >,
+  argument: string,
+  meow: () => void,
+  sound: () => string,
+) {
   switch (command) {
+    case "color":
+      return color(argument);
     case "help":
       return (
         <Box title="Commands">
@@ -153,9 +170,10 @@ function response(command: string, meow: () => void, sound: () => string) {
       return "Reset all portfolio preferences? [y/N]";
     case "42":
       return "The answer to life, the universe, and everything.";
-    default:
+    case null:
       return "Unknown command. Type 'help' for a list.";
   }
+  return command satisfies never;
 }
 
 function CommandList() {
@@ -242,8 +260,9 @@ export function Terminal({
   function execute() {
     const raw = value.trim();
     if (!raw && !confirming) return;
-    const command = raw.toLowerCase().replace(/\s+/g, " ");
-    const approved = confirming && /^(y|yes)$/.test(command);
+    const normalized = raw.toLowerCase().replace(/\s+/g, " ");
+    const command = resolveCommand(normalized);
+    const approved = confirming && /^(y|yes)$/.test(normalized);
     confirm(!confirming && command === "resetprefs");
     const next =
       approved || (command === "clearhistory" && !confirming)
@@ -281,7 +300,7 @@ export function Terminal({
         </Box>,
       ]);
     else {
-      const result = response(command, meow, sound);
+      const result = response(command, normalized.slice(6), meow, sound);
       write([
         ...output.slice(-99),
         <div key={next.length + "-" + Date.now()}>
@@ -289,7 +308,11 @@ export function Terminal({
             {prompt}$ {raw}
           </div>
           {typeof result === "string" ? (
-            <Box title={Object.hasOwn(help, command) ? command : "Shell"}>
+            <Box
+              title={
+                command && Object.hasOwn(help, command) ? command : "Shell"
+              }
+            >
               {result}
             </Box>
           ) : (

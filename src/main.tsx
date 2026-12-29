@@ -6,6 +6,7 @@ import { profile, domain, prompt } from './data/portfolio'
 import { PixelClock } from './PixelClock'
 import { Services } from './Panels'
 import './style.css'
+import { printSecretAccess } from './secrets'
 import { usePreferences, motion } from './preferences'
 import { Rain } from './Extras'
 
@@ -113,4 +114,5 @@ function App() {
     </>
   )
 }
+printSecretAccess()
 createRoot(document.getElementById('root')!).render(<App />)
