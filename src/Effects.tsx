@@ -54,46 +54,6 @@ export function Boot() {
   ) : null
 }
 
-export function Matrix() {
-  const canvas = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    const el = canvas.current!
-    const ctx = el.getContext('2d')!
-    let drops: number[]
-    function resize() {
-      el.width = innerWidth
-      el.height = innerHeight
-      drops = Array.from(
-        { length: Math.ceil(innerWidth / 18) },
-        () => Math.random() * innerHeight,
-      )
-      ctx.font = '16px ' + getComputedStyle(el).fontFamily
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    const timer = setInterval(() => {
-      ctx.fillStyle = '#0002'
-      ctx.fillRect(0, 0, el.width, el.height)
-      ctx.fillStyle = '#39ff14'
-      drops.forEach((y, i) => {
-        ctx.fillText(Math.random().toString(36)[2], i * 18, y)
-        drops[i] = y > el.height && Math.random() < 0.08 ? 0 : y + 18
-      })
-    }, 85)
-    return () => {
-      clearInterval(timer)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-  return (
-    <canvas
-      ref={canvas}
-      aria-hidden
-      className="fixed inset-0 opacity-15 pointer-events-none motion-reduce:hidden"
-    />
-  )
-}
-
 const stars = Array.from({ length: 26 }, (_, i) => ({
   left: (i % 2 ? 4 + Math.random() * 21 : 76 + Math.random() * 23) + '%',
   top: Math.random() * 78 + '%',

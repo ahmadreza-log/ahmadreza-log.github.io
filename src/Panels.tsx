@@ -1,3 +1,4 @@
+import { experience, stats } from './data/work'
 import { services } from './data/services'
 import { skills } from './data/skills'
 
@@ -51,6 +52,26 @@ export function Skills() {
           ))}
         </article>
       ))}
+    </section>
+  )
+}
+
+export function Timeline() {
+  return (
+    <section className="timeline ascii" aria-label="Work experience">
+      <h3>Work timeline / Solar Hijri</h3>
+      <p>{stats}</p>
+      <ol>
+        {experience.map(({ years, company, role }) => (
+          <li key={company}>
+            <div>
+              <strong>@ {company}</strong>
+              <p>{role}</p>
+            </div>
+            <span>{years}</span>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

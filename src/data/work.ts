@@ -1,21 +1,40 @@
-export const stats = '12+ years of experience • 30+ clients • 50 projects'
+export const stats = "12+ years of experience • 30+ clients • 50 projects";
 export const clients = [
-  'Web Negaran Parseh',
-  'Negah No Digital Marketing Agency',
-  'Faramoj',
-  'Doreha',
-  'Escape Zoom',
-  'Iran Mavad',
-  'Mavad Konkur',
-]
-export const projects = 'https://ahmadreza-me.vercel.app/projects'
-export const resume = 'https://ahmadreza-me.vercel.app/files/cv.pdf'
+  "Web Negaran Parseh",
+  "Negahe No Digital Marketing Agency",
+  "Faramouj",
+  "Doreha",
+  "Escapezoom",
+  "Iran Mavad",
+  "Mavad Konkur",
+];
+export const resume = "https://ahmadreza-me.vercel.app/files/cv.pdf";
 export const experience = [
-  'Work history (Solar Hijri years)',
-  '1392–present  Freelance web designer and developer',
-  '1399  Web Negaran Parseh — WordPress designer',
-  '1401  Negah No Digital Marketing Agency — WordPress designer and developer',
-  '1402–1403  Faramoj — Web design specialist',
-  '1403–1404  Artin Fanavaran Barkhat — Next.js and WordPress designer and developer',
-  '1404–present  Petrogerayesh — WordPress designer and developer',
-].join('\n')
+  {
+    years: "1392–present",
+    company: "Freelance",
+    role: "Web designer and developer",
+  },
+  { years: "1399", company: "Web Negaran Parseh", role: "WordPress designer" },
+  {
+    years: "1401",
+    company: "Negah No Digital Marketing Agency",
+    role: "WordPress designer and developer",
+  },
+  { years: "1402–1403", company: "Faramoj", role: "Web design specialist" },
+  {
+    years: "1403–1404",
+    company: "Artin Fanavaran Barkhat",
+    role: "Next.js and WordPress designer and developer",
+  },
+  {
+    years: "1404",
+    company: "Petrogerayesh",
+    role: "WordPress designer and developer",
+  },
+  {
+    years: "1404–1405",
+    company: "Damoon Hyper Industry Company",
+    role: "Software engineer and full-stack developer",
+  },
+];

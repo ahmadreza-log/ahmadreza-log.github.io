@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Boot, Matrix, PixelCat, reduced, useSound } from './Effects'
+import { Boot, PixelCat, reduced, useSound } from './Effects'
 import { Guide, Terminal } from './Terminal'
 import { profile, domain, prompt } from './data/portfolio'
 import { PixelClock } from './PixelClock'
@@ -69,13 +69,6 @@ function App() {
     }
   }, [])
   const [reaction, react] = useState(0)
-  const [matrix, toggle] = useState(false)
-  function rain() {
-    if (reduced.matches && !matrix)
-      return 'Rain paused by reduced motion settings.'
-    toggle(!matrix)
-    return matrix ? 'Rain off' : 'Rain on'
-  }
   function meow() {
     react((n) => n + 1)
     audio.beep()
@@ -83,7 +76,6 @@ function App() {
   return (
     <>
       <Boot />
-      {matrix && <Matrix />}
       <Header />
       <main>
         <section className="hero grid items-center">
@@ -104,7 +96,6 @@ function App() {
         </section>
         <Terminal
           meow={meow}
-          rain={rain}
           beep={audio.beep}
           sound={() => {
             audio.switchSound()

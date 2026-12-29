@@ -20,9 +20,13 @@ Replace `src/cat.png` with a transparent 6:5 PNG. For different poses, align
 the tail and ear polygons and eyes, cursor and screen insets in `src/style.css`.
 The favicon and header icon share `public/alien.svg`.
 
+## Editing projects
+
+In `src/data/projects.ts`, duplicate one entry in the projects array. Change name, description and stack. Optional live and github fields take HTTPS links. For a preview, place an image in public and set preview to `./filename.webp`. The first project opens by default. The projectDirectory link is separate from the individual entries. Edit clients and the experience timeline in `src/data/work.ts`. Use whoami to check all profile fields.
+
 ## Terminal checks
 
-Type help. Try proj + Tab, Enter, Arrow Up and Down, Ctrl+L, matrix twice,
+Type help. Try proj + Tab, Enter, Arrow Up and Down, Ctrl+L, experience and its alias xp,
 meow and clear. Reload to verify history and skip the boot animation.
 The last 100 commands stay in this browser's localStorage under shell.history.
 Clear removes output only. Avoid entering secrets.
