@@ -85,7 +85,11 @@ function App() {
         <section className="hero grid items-center">
           <div>
             <h2>$ whoami</h2>
-            <h1 style={{ fontSize: 162 / domain.length + 'cqi' }}>{domain}</h1>
+            <h1
+              style={{ fontSize: 'min(3rem, ' + 162 / domain.length + 'cqi)' }}
+            >
+              {domain}
+            </h1>
             <p className="job">{profile.title}</p>
             <p className="intro">{profile.intro}</p>
           </div>
