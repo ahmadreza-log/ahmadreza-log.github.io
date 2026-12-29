@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { profile, contacts, skills, domain, prompt } from './data/portfolio'
 
 const help = {
@@ -129,12 +129,32 @@ function response(
   }
 }
 
+export function Guide() {
+  return (
+    <>
+      <h2>$ help</h2>
+      <dl className="guide">
+        {Object.entries(help).map(([key, label]) => (
+          <div key={key}>
+            <dt>{key}</dt>
+            <dd>{label}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  )
+}
+
 export function Terminal({
+  showHelp,
+  show,
   meow,
   rain,
   beep,
   sound,
 }: {
+  showHelp: boolean
+  show: (visible: boolean) => void
   meow: () => void
   rain: () => string
   sound: () => string
@@ -143,9 +163,25 @@ export function Terminal({
   const [value, set] = useState('')
   const [history, save] = useState(readHistory)
   const [index, move] = useState(history.length)
-  const [showHelp, show] = useState(true)
   const [output, write] = useState('')
   const input = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    function focus(event: Event) {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('a,input,dialog')
+      )
+        return
+      if (!window.getSelection()?.toString())
+        input.current?.focus({ preventScroll: true })
+    }
+    document.addEventListener('click', focus)
+    window.addEventListener('focus', focus)
+    return () => {
+      document.removeEventListener('click', focus)
+      window.removeEventListener('focus', focus)
+    }
+  }, [])
   const draft = useRef('')
   function execute() {
     const raw = value.trim()
@@ -204,26 +240,7 @@ export function Terminal({
     e.preventDefault()
   }
   return (
-    <section
-      className="terminal"
-      aria-label="Interactive terminal"
-      onClick={() => {
-        if (!window.getSelection()?.toString()) input.current?.focus()
-      }}
-    >
-      {showHelp && (
-        <>
-          <h2>$ help</h2>
-          <dl className="guide">
-            {Object.entries(help).map(([key, label]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd>{label}</dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      )}
+    <section className="terminal" aria-label="Interactive terminal">
       <pre
         role="log"
         ref={(el) => {
@@ -254,6 +271,7 @@ export function Terminal({
         <label htmlFor="cmd">{prompt}$</label>
         <div className="relative grow min-w-0">
           <input
+            autoFocus
             id="cmd"
             placeholder=" "
             ref={input}

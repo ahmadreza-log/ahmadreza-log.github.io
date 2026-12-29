@@ -13,7 +13,10 @@ export function Boot() {
   })
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
-    if (!show) return
+    if (!show) {
+      document.getElementById('cmd')?.focus({ preventScroll: true })
+      return
+    }
     sessionStorage.setItem('booted', '1')
     dialog.current?.showModal()
     const skip = (event?: KeyboardEvent) => {

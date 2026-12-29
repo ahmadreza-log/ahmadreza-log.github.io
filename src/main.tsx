@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Boot, Matrix, PixelCat, reduced, useSound } from './Effects'
-import { Terminal } from './Terminal'
+import { Guide, Terminal } from './Terminal'
 import { profile, domain, prompt } from './data/portfolio'
 import './style.css'
 
@@ -48,17 +48,20 @@ function Footer() {
 }
 
 function App() {
+  const [showHelp, setShowHelp] = useState(true)
   const audio = useSound()
   useEffect(() => {
     const original = document.title
     const title = profile.fullName + ' | ' + profile.title
-    let cursor = false
-    function animate() {
-      cursor = !cursor
-      document.title = reduced.matches ? title : (cursor ? '█ ' : '░ ') + title
-    }
-    animate()
-    const id = setInterval(animate, 900)
+    const loop = title + ' | '
+    let offset = 0
+    const id = setInterval(() => {
+      offset = reduced.matches ? 0 : (offset + 1) % loop.length
+      document.title = (loop.slice(offset) + loop.slice(0, offset)).slice(
+        0,
+        title.length,
+      )
+    }, 1000)
     return () => {
       clearInterval(id)
       document.title = original
@@ -92,10 +95,13 @@ function App() {
             </h1>
             <p className="job">{profile.title}</p>
             <p className="intro">{profile.intro}</p>
+            {showHelp && <Guide />}
           </div>
           <PixelCat reaction={reaction} meow={meow} />
         </section>
         <Terminal
+          showHelp={showHelp}
+          show={setShowHelp}
           meow={meow}
           rain={rain}
           beep={audio.beep}
