@@ -46,6 +46,8 @@ import { Snake } from "./Snake";
 import { isSecret } from "./secrets";
 
 function resolveCommand(input: string) {
+  if (input === "light mode") return "light";
+  if (input === "dark mode") return "dark";
   if (input.startsWith("color ")) return "color";
   if (isSecret(input)) return input;
   if (Object.hasOwn(help, input)) return input as keyof typeof help;
@@ -62,6 +64,16 @@ function response(
   sound: () => string,
 ) {
   switch (command) {
+    case "light":
+      return prefs.theme === "light" ? (
+        "Already bright enough. Type dark to return."
+      ) : (
+        <LightWarning />
+      );
+    case "dark":
+      if (prefs.theme !== "light") return "Already in dark mode.";
+      save({ theme: "default" });
+      return "Told ya!! :D";
     case "color":
       return color(argument);
     case "help":
@@ -201,6 +213,50 @@ function response(
       return "Unknown command. Type 'help' for a list.";
   }
   return command satisfies never;
+}
+
+function LightWarning() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [lastChance, setLastChance] = useState(false);
+  const [result, setResult] = useState("");
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+
+  if (result) return <Box title="Display">{result}</Box>;
+  return (
+    <dialog
+      ref={dialog}
+      className="warning"
+      aria-labelledby="warning-title"
+      aria-describedby="warning-message"
+      onClose={(event) => {
+        if (event.currentTarget.returnValue === "light") {
+          stopParty();
+          save({ theme: "light" });
+          setResult("Light mode enabled. Type dark to return.");
+        } else setResult("Dark mode retained. The cat approves.");
+        document.getElementById("cmd")?.focus();
+      }}
+    >
+      <h2 id="warning-title">
+        [!] SHELL WARNING · {lastChance ? "2/2" : "1/2"}
+      </h2>
+      <p id="warning-message" aria-live="polite">
+        {lastChance
+          ? "Dude, think again. It's not good for your eyes!"
+          : "Even Microsoft doesn't use light mode for the shell. Are you sure?"}
+      </p>
+      <button
+        onClick={() =>
+          lastChance ? dialog.current?.close("light") : setLastChance(true)
+        }
+      >
+        {lastChance ? "Light mode" : "Yes"}
+      </button>
+      <button onClick={() => dialog.current?.close()}>Cancel</button>
+    </dialog>
+  );
 }
 
 function BugHunt() {

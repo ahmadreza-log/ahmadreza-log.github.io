@@ -1,27 +1,29 @@
 const secrets = {
-  color: 'Show the current color and usage',
-  matrix: 'Toggle digital rain',
-  hack: 'Run a fictional mainframe simulation',
-  coffee: 'Brew a steaming ASCII coffee',
-  fish: 'Offer a snack to the system administrator',
-  debug: 'Catch a bug before the next release',
-  'git blame': 'Find out who broke production',
-  duck: 'Consult a rubber duck about your code',
-  meow: 'Pet the pixel cat and meet an ASCII cat',
-  party: 'Toggle a temporary rainbow theme',
-  glitch: 'Distort the signal for a moment',
-  '42': 'Reveal the answer to everything',
-  sudo: 'Request imaginary admin access',
-  'sudo rm -rf /': 'Simulate deletion without touching any files',
-  whoareyou: 'Meet the voice behind the prompt',
-  dice: 'Roll a six-sided die',
-  flip: 'Toss a coin',
-  fortune: 'Get a random bit of developer wisdom',
-  snake: 'Play with arrows or touch. Esc exits',
-  crt: 'Toggle CRT scanlines',
-  animations: 'Toggle motion effects',
-  clearhistory: 'Erase saved command history',
-  resetprefs: 'Reset preferences after confirmation',
+  light: 'Light mode',
+  dark: 'Dark mode',
+  color: 'Current color',
+  matrix: 'Digital rain',
+  hack: 'Mainframe',
+  coffee: 'Coffee break',
+  fish: 'Snack time',
+  debug: 'Bug hunt',
+  'git blame': 'Whodunit?',
+  duck: 'Code review',
+  meow: 'Cat talk',
+  party: 'Party mode',
+  glitch: 'Bad signal',
+  '42': 'Big question',
+  sudo: 'Admin access',
+  'sudo rm -rf /': 'Simulation only',
+  whoareyou: 'Identity check',
+  dice: 'Roll a die',
+  flip: 'Coin toss',
+  fortune: 'Daily wisdom',
+  snake: 'Arcade',
+  crt: 'Scanlines',
+  animations: 'Motion',
+  clearhistory: 'Clear history',
+  resetprefs: 'Reset settings',
 }
 
 export function isSecret(command: string): command is keyof typeof secrets {
@@ -33,9 +35,9 @@ export function printSecretAccess() {
     const lines = [[name, description]]
     if (name === 'color')
       lines.push(
-        [name + ' #RGB | #RRGGBB', 'Set a hex color (# optional)'],
-        [name + ' random', 'Pick a random neon color'],
-        [name + ' reset', 'Restore the original green'],
+        [name + ' #RGB | #RRGGBB', 'Hex color'],
+        [name + ' random', 'Random neon'],
+        [name + ' reset', 'Default green'],
       )
     return lines
   })
@@ -58,11 +60,7 @@ export function printSecretAccess() {
     |_________|
    /___________\\
 %c
-  Oh, so you're a developer? 👀
-
-  Since you've opened the console, here's your reward.
-  You've unlocked the secret terminal commands.
-  Welcome to the other side, hacker.
+  You made it in! There's more to discover here.
 
 %c${list}
 %c

@@ -2,16 +2,17 @@
 @import '@fontsource-variable/inconsolata/index.css';
 @source "../index.html";
 :root {
+  --paper: black;
   --green: #39ff14;
   --surface: #030803;
   --accent: #00ff41;
   --glow: color-mix(in srgb, var(--green) 17%, transparent);
-  scrollbar-color: var(--line) black;
+  scrollbar-color: var(--line) var(--paper);
   --pale: #b2ffa0;
   --soft: #88ff77;
   --line: #247a24;
   color: var(--green);
-  background: black;
+  background: var(--paper);
   font:
     16px/1.45 Consolas,
     'Inconsolata Variable',
@@ -26,7 +27,80 @@
   --surface: color-mix(in srgb, var(--green) 3%, black);
   --accent: var(--green);
 }
-.custom :is(.ear, .tail, .base, header img) {
+
+:root.light {
+  --paper: #fff;
+  --surface: #f2f7ff;
+  --green: #012456 !important;
+  --pale: #142743;
+  --soft: #00549e;
+  --accent: #0067c0;
+  --line: #5479a8;
+  --glow: transparent;
+  color-scheme: light;
+}
+.light body {
+  isolation: isolate;
+  background: var(--paper) !important;
+}
+
+.light .rain {
+  color: #fedba9;
+  filter: invert(1);
+}
+.light h1,
+.light .command,
+.light label {
+  color: var(--soft);
+}
+.inspect-hint:not(:empty) {
+  position: fixed;
+  z-index: 6;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 48ch);
+  padding: 0.8em 1em;
+  border: 1px solid var(--green);
+  background: var(--surface);
+  color: var(--pale);
+  box-shadow: 4px 4px var(--line);
+  pointer-events: none;
+}
+.inspect-hint strong {
+  color: var(--green);
+}
+.warning {
+  width: min(46ch, 92vw);
+  border: 1px solid currentColor;
+  box-shadow: 5px 5px var(--line);
+  padding: 1.4em;
+  font:
+    16px/1.5 Consolas,
+    'Inconsolata Variable',
+    monospace;
+  white-space: normal;
+  cursor: auto;
+}
+.warning::backdrop {
+  background: rgb(0 0 0 / 78%);
+}
+.warning p {
+  margin: 1em 0;
+  color: var(--pale);
+}
+.warning button {
+  min-height: 44px;
+  min-width: 8ch;
+  padding: 0 1ch;
+  margin-right: 1ch;
+  border: 1px solid;
+}
+.warning button:is(:hover, :focus-visible) {
+  color: var(--paper);
+  background: var(--green);
+}
+:is(.custom, .light) :is(.ear, .tail, .base, header img) {
   filter: url(#tint);
 }
 .no-crt body:after {
@@ -88,7 +162,7 @@
   touch-action: manipulation;
 }
 .snake button:hover {
-  color: black;
+  color: var(--paper);
   background: var(--green);
 }
 #root {
@@ -107,7 +181,7 @@ body:after {
   z-index: 5;
 }
 ::selection {
-  color: black;
+  color: var(--paper);
   background: var(--soft);
 }
 button {
@@ -266,7 +340,7 @@ body:has(dialog) .intro {
 }
 .sprite .eyes {
   inset: 24.8% 47.7% 67.8% 34%;
-  background: black;
+  background: var(--paper);
   animation: blink 5s steps(1) infinite;
 }
 .sprite .screen {
@@ -276,7 +350,7 @@ body:has(dialog) .intro {
 }
 .sprite .cursor {
   inset: 58% 58% 39% 36%;
-  background: black;
+  background: var(--paper);
   animation: flash 1s steps(1) infinite;
 }
 .snack {
@@ -392,7 +466,7 @@ footer {
   position: sticky;
   bottom: 0;
   margin-top: auto;
-  background: black;
+  background: var(--paper);
   z-index: 1;
   border-top: 1px solid var(--line);
   font-size: 0.75em;
@@ -400,12 +474,12 @@ footer {
 }
 dialog {
   margin: auto;
-  background: black;
+  background: var(--paper);
   color: var(--green);
   padding: 1em;
 }
 dialog::backdrop {
-  background: black;
+  background: var(--paper);
 }
 dialog p {
   animation: appear 0.01s backwards;
@@ -615,7 +689,7 @@ dialog small {
   content: '+';
   position: absolute;
   line-height: 1;
-  background: black;
+  background: var(--paper);
   color: var(--green);
   font-weight: 400;
 }
@@ -815,7 +889,7 @@ dialog small {
 .result a:hover,
 .result button:hover {
   background: var(--green);
-  color: black;
+  color: var(--paper);
 }
 .result summary:hover .glyph {
   color: inherit;

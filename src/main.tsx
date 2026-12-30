@@ -10,6 +10,62 @@ import { printSecretAccess } from './secrets'
 import { usePreferences, motion } from './preferences'
 import { Rain } from './Extras'
 
+const taunts = [
+  'Inspect Element? The cat says no.',
+  'Nice try. The cat is still watching.',
+  'Your request has been forwarded to /dev/null.',
+  'Appeal denied. Same cat, different hat.',
+  'Five attempts. Four lives left.',
+  'The cat just fell asleep. Try once more.',
+  'Congrats! You successfully failed to get in. How about trying F12?',
+]
+
+function InspectorGame() {
+  const [message, setMessage] = useState('')
+  useEffect(() => {
+    let attempts = 0
+    let timer: number
+    function attempt(event: MouseEvent | KeyboardEvent) {
+      if (event instanceof KeyboardEvent) {
+        if (
+          !event.ctrlKey ||
+          !event.shiftKey ||
+          event.altKey ||
+          event.metaKey ||
+          (event.code !== 'KeyC' && event.key.toLowerCase() !== 'c')
+        )
+          return
+      } else if (event.button !== 2) return
+      event.preventDefault()
+      if (event instanceof KeyboardEvent && event.repeat) return
+      attempts = Math.min(attempts + 1, taunts.length)
+      setMessage(taunts[attempts - 1])
+      clearTimeout(timer)
+      timer = window.setTimeout(
+        () => setMessage(''),
+        attempts === taunts.length ? 10000 : 4000,
+      )
+    }
+    document.addEventListener('contextmenu', attempt)
+    document.addEventListener('keydown', attempt)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('contextmenu', attempt)
+      document.removeEventListener('keydown', attempt)
+    }
+  }, [])
+  return (
+    <div role="status" className="inspect-hint">
+      {message && (
+        <>
+          <strong>[cat@security]$ </strong>
+          {message}
+        </>
+      )}
+    </div>
+  )
+}
+
 function Header() {
   return (
     <header className="flex items-center">
@@ -81,6 +137,7 @@ function App() {
     <>
       {prefs.matrixEnabled && <Rain key={String(prefs.animationsEnabled)} />}
       <Boot />
+      <InspectorGame />
       <Header />
       <main>
         <section className="hero grid items-center">

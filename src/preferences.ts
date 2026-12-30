@@ -56,7 +56,7 @@ function restore() {
     /^#[\da-f]{6}$/i.test(data.primaryColor)
   )
     prefs.primaryColor = data.primaryColor.toUpperCase()
-  prefs.theme = prefs.primaryColor === green ? 'default' : 'custom'
+  if (data.theme === 'light') prefs.theme = 'light'
   if (
     Number.isInteger(data.snakeHighScore) &&
     data.snakeHighScore >= 0 &&
@@ -106,7 +106,9 @@ function paint(hex: string) {
 
 export function save(change: Partial<Settings>) {
   prefs = { ...prefs, ...change }
-  prefs.theme = prefs.primaryColor === green ? 'default' : 'custom'
+  if (prefs.theme !== 'light')
+    prefs.theme = prefs.primaryColor === green ? 'default' : 'custom'
+  document.documentElement.classList.toggle('light', prefs.theme === 'light')
   if (change.primaryColor) paint(prefs.primaryColor)
   document.documentElement.classList.toggle('no-crt', !prefs.crtEnabled)
   document.documentElement.classList.toggle('still', !prefs.animationsEnabled)
@@ -129,6 +131,8 @@ export function stopParty() {
   paint(prefs.primaryColor)
 }
 export function toggleParty() {
+  if (prefs.theme === 'light')
+    return 'The party starts after dark. Type dark first.'
   if (party !== undefined) {
     stopParty()
     return 'Party off.'
@@ -153,6 +157,8 @@ export function reset() {
 }
 
 export function color(arg = '') {
+  if (prefs.theme === 'light')
+    return 'Type dark to customize your terminal color.'
   const usage = 'Usage: color #RGB | #RRGGBB | random | reset'
   if (!arg) return 'Primary color: ' + prefs.primaryColor + '\n' + usage
   let hex = arg.replace(/^#/, '').toUpperCase()

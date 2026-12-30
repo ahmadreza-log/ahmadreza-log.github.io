@@ -14,7 +14,7 @@ export function Boot() {
     save({ bootCompleted: true })
     dialog.current?.showModal()
     const skip = (event?: KeyboardEvent) => {
-      event?.preventDefault()
+      if (event?.key !== 'F12') event?.preventDefault()
       toggle(false)
     }
     const timer = setTimeout(skip, 1750)
